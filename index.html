@@ -299,7 +299,7 @@
         </div>
 
         <aside class="status-card" aria-live="polite">
-          <div class="status-top"><span class="dot" id="statusDot"></span><span id="statusText">Orari ambulatorio</span></div>
+          <div class="status-top"><span class="dot" id="statusDot"></span><span id="statusText">Orari di ricevimento</span></div>
           <div class="status-sub" id="statusSub">Accesso solo su appuntamento</div>
           <hr>
           <div class="mini-row">
@@ -330,7 +330,7 @@
           <div class="step">
             <div class="step-num">2</div>
             <h3>Fissa giorno e ora</h3>
-            <p>Concorda l'appuntamento in uno degli orari di apertura dell'ambulatorio.</p>
+            <p>Concorda l'appuntamento in uno degli orari di ricevimento.</p>
           </div>
           <div class="step">
             <div class="step-num">3</div>
@@ -340,7 +340,7 @@
         </div>
         <div class="notice" style="margin-top:20px">
           <svg><use href="#i-alert"/></svg>
-          <div><b>Per gli appuntamenti non usare WhatsApp.</b> Le richieste vanno fatte solo per telefono, dalle 9:00 alle 12:00.</div>
+          <div><b>Gli appuntamenti si prendono solo per telefono.</b> Le richieste via WhatsApp o SMS non vengono gestite: chiama il 375 528 6539, se possibile dalle 9:00 alle 12:00.</div>
         </div>
       </div>
     </section>
@@ -349,8 +349,8 @@
     <section id="orari">
       <div class="wrap">
         <div class="section-head">
-          <h2>Orari di apertura</h2>
-          <p>Gli orari sono validi solo su appuntamento.</p>
+          <h2>Orari di ricevimento</h2>
+          <p>Sono gli orari in cui la dottoressa è presente in ambulatorio. Si accede solo con appuntamento.</p>
         </div>
         <div class="hours-grid">
           <div class="hours" id="hours">
@@ -456,8 +456,8 @@
 
     if (today && now >= today[0] && now < today[1]) {
       dot.classList.add("open");
-      text.textContent = `Ambulatorio aperto · fino alle ${fmt(today[1])}`;
-      sub.textContent = "Si riceve solo su appuntamento";
+      text.textContent = `Ricevimento in corso · fino alle ${fmt(today[1])}`;
+      sub.textContent = "Solo per chi ha già un appuntamento";
     } else {
       let next = null;
       if (today && now < today[0]) next = `oggi alle ${fmt(today[0])}`;
@@ -467,8 +467,8 @@
           if (HOURS[d]) { next = `${i === 1 ? "domani" : NAMES[d]} alle ${fmt(HOURS[d][0])}`; break; }
         }
       }
-      text.textContent = "Ambulatorio chiuso ora";
-      sub.textContent = `Riapre ${next} · solo su appuntamento`;
+      text.textContent = "Nessun ricevimento in questo momento";
+      sub.textContent = `Prossimo ricevimento ${next} · solo su appuntamento`;
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();
