@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dott.ssa Andreea Lavinia Kovacs · Medico di Medicina Generale · Quingentole (MN)</title>
+  <meta name="description" content="Ambulatorio di medicina generale della Dott.ssa Andreea Lavinia Kovacs a Quingentole (MN), Piazza Italia 23/B. Accesso solo su appuntamento: tel. 375 528 6539, ore 9–12.">
+  <meta name="theme-color" content="#0f5c5a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5c5a'/%3E%3Cpath d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Dott.ssa Andreea Lavinia Kovacs",
+    "medicalSpecialty": "PrimaryCare",
+    "telephone": "+39 375 528 6539",
+    "email": "andreealaviniakovacs@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Piazza Italia, 23/B",
+      "postalCode": "46020",
+      "addressLocality": "Quingentole",
+      "addressRegion": "MN",
+      "addressCountry": "IT"
+    },
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "14:30", "closes": "18:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "12:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "15:00", "closes": "18:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:30", "closes": "12:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "15:00", "closes": "18:00"}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #12302f;
+      --muted: #5b6f6d;
+      --brand: #0f5c5a;
+      --brand-2: #1a7f7b;
+      --soft: #e7f2f0;
+      --cream: #fbf8f3;
+      --line: #dfe7e5;
+      --warn: #b5522b;
+      --warn-bg: #fdf0ea;
+      --radius: 20px;
+      --shadow: 0 1px 2px rgba(18,48,47,.04), 0 12px 32px -12px rgba(18,48,47,.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
+
+    /* NAV */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(251,248,243,.85);
+      backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    header.nav.scrolled { border-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--brand);
+      display: grid; place-items: center;
+    }
+    .logo-mark svg { width: 18px; height: 18px; }
+    .logo small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; line-height: 1.1; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 15px; transition: transform .15s, background .15s, box-shadow .15s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 20px -8px rgba(15,92,90,.6); }
+    .btn-primary:hover { background: var(--brand-2); transform: translateY(-1px); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--brand); }
+    .nav-links .btn { color: #fff; padding: 10px 18px; }
+
+    /* HERO */
+    .hero { padding: 72px 0 56px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; right: -180px; top: -160px; width: 560px; height: 560px;
+      background: radial-gradient(circle at center, #cfe7e3 0%, rgba(207,231,227,0) 70%);
+      z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--brand);
+      background: var(--soft); padding: 6px 12px; border-radius: 999px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 600;
+      font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -.02em;
+      margin: 18px 0 18px;
+    }
+    h1 em { font-style: normal; color: var(--brand); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 520px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .status-card {
+      background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 28px; border: 1px solid var(--line);
+    }
+    .status-top { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa9a7; flex: none; }
+    .dot.open { background: #2e9e5b; box-shadow: 0 0 0 5px rgba(46,158,91,.15); }
+    .status-sub { color: var(--muted); font-size: 15px; margin-top: 6px; }
+    .status-card hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
+    .mini-row { display: flex; gap: 14px; align-items: flex-start; padding: 6px 0; }
+    .mini-row svg { width: 20px; height: 20px; color: var(--brand); flex: none; margin-top: 3px; }
+    .mini-row strong { display: block; font-size: 15px; }
+    .mini-row span { color: var(--muted); font-size: 14px; }
+
+    /* NOTICE */
+    .notice {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--warn-bg); border: 1px solid #f3d6c8; color: #6b3018;
+      border-radius: var(--radius); padding: 20px 24px; margin-top: 8px;
+    }
+    .notice svg { width: 24px; height: 24px; color: var(--warn); flex: none; margin-top: 2px; }
+    .notice b { color: var(--warn); }
+
+    /* SECTIONS */
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.01em; line-height: 1.15;
+    }
+    .section-head p { color: var(--muted); margin-top: 8px; max-width: 560px; }
+
+    /* STEPS */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; position: relative;
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--soft); color: var(--brand);
+      display: grid; place-items: center; font-family: "Fraunces", serif; font-weight: 600; font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 18px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* HOURS */
+    .hours-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: stretch; }
+    .hours {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 26px; border-bottom: 1px solid var(--line); font-size: 17px;
+    }
+    .hours-row:last-child { border-bottom: 0; }
+    .hours-row .day { font-weight: 500; }
+    .hours-row .time { font-variant-numeric: tabular-nums; color: var(--muted); }
+    .hours-row.closed .time { color: #a3b0ae; }
+    .hours-row.today { background: var(--soft); }
+    .hours-row.today .day::after {
+      content: "Oggi"; margin-left: 10px; font-size: 11px; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase; background: var(--brand); color: #fff; padding: 3px 8px; border-radius: 999px;
+      vertical-align: 2px;
+    }
+    .hours-row.today .time { color: var(--ink); font-weight: 600; }
+
+    .call-card {
+      background: var(--brand); color: #fff; border-radius: var(--radius);
+      padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      position: relative; overflow: hidden;
+    }
+    .call-card::after {
+      content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px;
+      border-radius: 50%; border: 36px solid rgba(255,255,255,.07);
+    }
+    .call-card .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+    .call-card .phone {
+      font-family: "Fraunces", serif; font-size: clamp(30px, 3.6vw, 40px); font-weight: 600;
+      text-decoration: none; display: block; margin-top: 6px; letter-spacing: .01em;
+    }
+    .call-card p { opacity: .85; font-size: 15px; }
+    .call-card .btn { background: #fff; color: var(--brand); align-self: flex-start; position: relative; z-index: 1; }
+    .call-card .btn:hover { transform: translateY(-1px); }
+
+    /* CONTACT / MAP */
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
+    .contact-list { display: grid; gap: 14px; align-content: start; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: center; text-decoration: none;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+      transition: border-color .15s, transform .15s;
+    }
+    a.contact-item:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--brand);
+      display: grid; place-items: center; flex: none;
+    }
+    .contact-icon svg { width: 22px; height: 22px; }
+    .contact-item small { display: block; color: var(--muted); font-size: 13px; }
+    .contact-item strong { font-weight: 600; word-break: break-word; }
+    .map {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+      min-height: 360px; box-shadow: var(--shadow); background: var(--soft);
+    }
+    .map iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .emergency { margin-top: 18px; font-size: 13px; }
+    .emergency b { color: var(--ink); }
+
+    /* MOBILE CALL BAR */
+    .callbar { display: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .hours-grid, .contact-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding-top: 40px; }
+      section { padding: 48px 0; }
+    }
+    @media (max-width: 600px) {
+      .nav-links .btn { display: none; }
+      .callbar {
+        display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+        justify-content: center;
+      }
+      .callbar .btn { width: 100%; justify-content: center; padding: 16px; }
+      footer { padding-bottom: 100px; }
+      .hours-row { padding: 16px 20px; font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icone SVG riutilizzabili -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo" aria-label="Torna all'inizio">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+        <span>Dott.ssa Kovacs<small>Medicina Generale</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#appuntamento">Appuntamenti</a>
+        <a href="#orari">Orari</a>
+        <a href="#dove">Dove siamo</a>
+        <a href="tel:+393755286539" class="btn btn-primary"><svg><use href="#i-phone"/></svg>Chiama</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Medico di Medicina Generale · Quingentole (MN)</span>
+          <h1>Dott.ssa <em>Andreea Lavinia</em> Kovacs</h1>
+          <p class="lead">L'ambulatorio è in Piazza Italia 23/B a Quingentole. Si riceve <strong>solo su appuntamento</strong>: per prenotare, chiama dalle 9:00 alle 12:00.</p>
+          <div class="hero-cta">
+            <a href="tel:+393755286539" class="btn btn-primary"><svg><use href="#i-phone"/></svg>375 528 6539</a>
+            <a href="#orari" class="btn btn-ghost"><svg><use href="#i-clock"/></svg>Vedi gli orari</a>
+          </div>
+        </div>
+
+        <aside class="status-card" aria-live="polite">
+          <div class="status-top"><span class="dot" id="statusDot"></span><span id="statusText">Orari ambulatorio</span></div>
+          <div class="status-sub" id="statusSub">Accesso solo su appuntamento</div>
+          <hr>
+          <div class="mini-row">
+            <svg><use href="#i-phone"/></svg>
+            <div><strong>Telefono per appuntamenti</strong><span>375 528 6539 · ore 9:00–12:00</span></div>
+          </div>
+          <div class="mini-row">
+            <svg><use href="#i-pin"/></svg>
+            <div><strong>Piazza Italia, 23/B</strong><span>46020 Quingentole (MN)</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- APPUNTAMENTO -->
+    <section id="appuntamento">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Come prenotare una visita</h2>
+          <p>L'ambulatorio riceve esclusivamente su appuntamento. Bastano tre passaggi.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Chiama dalle 9 alle 12</h3>
+            <p>Telefona al <a href="tel:+393755286539"><strong>375 528 6539</strong></a>, se possibile nella fascia 9:00–12:00.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Fissa giorno e ora</h3>
+            <p>Concorda l'appuntamento in uno degli orari di apertura dell'ambulatorio.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Vieni in ambulatorio</h3>
+            <p>Presentati all'orario concordato in Piazza Italia 23/B, Quingentole.</p>
+          </div>
+        </div>
+        <div class="notice" style="margin-top:20px">
+          <svg><use href="#i-alert"/></svg>
+          <div><b>Per gli appuntamenti non usare WhatsApp.</b> Le richieste vanno fatte solo per telefono, dalle 9:00 alle 12:00.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORARI -->
+    <section id="orari">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Orari di apertura</h2>
+          <p>Gli orari sono validi solo su appuntamento.</p>
+        </div>
+        <div class="hours-grid">
+          <div class="hours" id="hours">
+            <div class="hours-row" data-day="1"><span class="day">Lunedì</span><span class="time">14:30 – 18:00</span></div>
+            <div class="hours-row" data-day="2"><span class="day">Martedì</span><span class="time">8:30 – 12:00</span></div>
+            <div class="hours-row" data-day="3"><span class="day">Mercoledì</span><span class="time">15:00 – 18:00</span></div>
+            <div class="hours-row" data-day="4"><span class="day">Giovedì</span><span class="time">8:30 – 12:00</span></div>
+            <div class="hours-row" data-day="5"><span class="day">Venerdì</span><span class="time">15:00 – 18:00</span></div>
+            <div class="hours-row closed" data-day="6"><span class="day">Sabato</span><span class="time">Chiuso</span></div>
+            <div class="hours-row closed" data-day="0"><span class="day">Domenica</span><span class="time">Chiuso</span></div>
+          </div>
+
+          <div class="call-card">
+            <div>
+              <div class="label">Prenotazioni telefoniche</div>
+              <a class="phone" href="tel:+393755286539">375 528 6539</a>
+              <p style="margin-top:10px">Chiama dal lunedì al venerdì, se possibile tra le <strong>9:00 e le 12:00</strong>.</p>
+            </div>
+            <a href="tel:+393755286539" class="btn"><svg><use href="#i-phone"/></svg>Chiama ora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOVE -->
+    <section id="dove">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Dove trovarci</h2>
+          <p>L'ambulatorio è in Piazza Italia, nel centro di Quingentole.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=Piazza+Italia+23%2FB+46020+Quingentole+MN" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg><use href="#i-pin"/></svg></span>
+              <span><small>Indirizzo · apri in Maps</small><strong>Piazza Italia, 23/B<br>46020 Quingentole (MN)</strong></span>
+            </a>
+            <a class="contact-item" href="tel:+393755286539">
+              <span class="contact-icon"><svg><use href="#i-phone"/></svg></span>
+              <span><small>Telefono · ore 9:00–12:00</small><strong>375 528 6539</strong></span>
+            </a>
+            <a class="contact-item" href="mailto:andreealaviniakovacs@gmail.com">
+              <span class="contact-icon"><svg><use href="#i-mail"/></svg></span>
+              <span><small>Email</small><strong>andreealaviniakovacs@gmail.com</strong></span>
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/andreea-lavinia-kovacs-05b55b301" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg><use href="#i-linkedin"/></svg></span>
+              <span><small>Profilo professionale</small><strong>LinkedIn</strong></span>
+            </a>
+          </div>
+          <div class="map">
+            <iframe
+              title="Mappa: Piazza Italia 23/B, Quingentole (MN)"
+              src="https://maps.google.com/maps?q=Piazza%20Italia%2023%2FB%2C%2046020%20Quingentole%20MN&z=16&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <span>© <span id="year"></span> Dott.ssa Andreea Lavinia Kovacs · Medico di Medicina Generale</span>
+        <span>Piazza Italia, 23/B · 46020 Quingentole (MN)</span>
+      </div>
+      <p class="emergency">In caso di <b>emergenza</b> chiama il <b>112</b>. Di notte, nei weekend e nei festivi puoi rivolgerti alla <b>Continuità Assistenziale (Guardia Medica)</b> al <b>116117</b>.</p>
+    </div>
+  </footer>
+
+  <div class="callbar">
+    <a href="tel:+393755286539" class="btn btn-primary"><svg><use href="#i-phone"/></svg>Chiama per un appuntamento</a>
+  </div>
+
+  <script>
+    // Orari: [giorno JS 0=domenica] -> [inizio, fine] in minuti
+    const HOURS = {
+      1: [870, 1080],  // Lun 14:30-18:00
+      2: [510, 720],   // Mar 8:30-12:00
+      3: [900, 1080],  // Mer 15:00-18:00
+      4: [510, 720],   // Gio 8:30-12:00
+      5: [900, 1080]   // Ven 15:00-18:00
+    };
+    const NAMES = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+    const fmt = m => `${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+
+    // Ora italiana, indipendente dal fuso del dispositivo
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+    const now = (parseInt(get("hour"),10) % 24) * 60 + parseInt(get("minute"),10);
+
+    const row = document.querySelector(`.hours-row[data-day="${day}"]`);
+    if (row) row.classList.add("today");
+
+    const dot = document.getElementById("statusDot");
+    const text = document.getElementById("statusText");
+    const sub = document.getElementById("statusSub");
+    const today = HOURS[day];
+
+    if (today && now >= today[0] && now < today[1]) {
+      dot.classList.add("open");
+      text.textContent = `Ambulatorio aperto · fino alle ${fmt(today[1])}`;
+      sub.textContent = "Si riceve solo su appuntamento";
+    } else {
+      let next = null;
+      if (today && now < today[0]) next = `oggi alle ${fmt(today[0])}`;
+      else {
+        for (let i = 1; i <= 7; i++) {
+          const d = (day + i) % 7;
+          if (HOURS[d]) { next = `${i === 1 ? "domani" : NAMES[d]} alle ${fmt(HOURS[d][0])}`; break; }
+        }
+      }
+      text.textContent = "Ambulatorio chiuso ora";
+      sub.textContent = `Riapre ${next} · solo su appuntamento`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const nav = document.getElementById("nav");
+    addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  </script>
+</body>
+</html>
